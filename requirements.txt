@@ -1,2 +1,3 @@
-livekit-agents[deepgram]==1.8.13
+livekit-agents[deepgram,groq,silero]==1.8.13
+python-dotenv
 
