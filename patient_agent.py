@@ -38,6 +38,7 @@ async def patient_session(ctx: JobContext):
         llm=groq.LLM(
             model="qwen/qwen3.8-27b",
             max_completion_tokens=128,
+            reasoning_effort="none",
         ),
         tts=deepgram.TTS(model="aura-2-andromeda-en"),
         vad=silero.VAD.load(),
