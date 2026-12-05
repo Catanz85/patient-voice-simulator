@@ -1,6 +1,7 @@
 
 import asyncio
 import logging
+import os
 import re
 import sys
 from dataclasses import dataclass
@@ -21,6 +22,63 @@ PATIENT_FULL_NAME = "John Smith"
 PATIENT_FIRST_NAME = "John"
 PATIENT_LAST_NAME = "Smith"
 PATIENT_DOB = "July fourth, two thousand."
+
+
+SCENARIOS = {
+    "schedule": (
+        "Hi, I'd like to schedule an appointment for my knee.",
+        "Schedule a first visit for a knee issue."
+    ),
+    "reschedule": (
+        "Hi, I'd like to reschedule my knee appointment.",
+        "Ask to locate an existing appointment and reschedule it "
+        "to a weekday afternoon. If no appointment is found, "
+        "ask what to do next. Do not invent a booking."
+    ),
+    "refill": (
+        "Hi, I have a question about getting a prescription refilled.",
+        "Ask about the refill process, whether a visit is needed, "
+        "and how long the process takes. Do not invent medication "
+        "names, doses, pharmacies or medical records."
+    ),
+    "office": (
+        "Hi, could you tell me your office hours and location?",
+        "Ask about office hours, location and weekend availability. "
+        "Clarify conflicting information."
+    ),
+    "insurance": (
+        "Hi, I have a question about insurance.",
+        "Ask how insurance acceptance and coverage can be verified "
+        "and whether a referral is needed. Do not invent policy details."
+    ),
+    "cancel": (
+        "Hi, I'd like to cancel my knee appointment.",
+        "Ask to locate and cancel an existing appointment. "
+        "Confirm which appointment is being canceled. "
+        "Do not invent an existing booking."
+    ),
+    "weekend": (
+        "Hi, can I schedule a knee appointment on Sunday?",
+        "Request Sunday at 10 AM and clarify whether the office "
+        "is open. If closed, request a weekday afternoon instead."
+    ),
+    "change_availability": (
+        "Hi, I'd like to schedule a knee appointment.",
+        "Initially request Tuesday afternoon, then explain that "
+        "Tuesday no longer works and request Thursday afternoon. "
+        "Confirm the final appointment details."
+    ),
+}
+
+SCENARIO = os.getenv(
+    "PATIENT_SCENARIO", "schedule"
+).strip().lower()
+
+if SCENARIO not in SCENARIOS:
+    raise ValueError(
+        f"Unknown patient scenario: {SCENARIO}"
+    )
+
 
 WEEKDAYS = {
     "monday",
@@ -297,6 +355,7 @@ class PatientAgent(Agent):
         self.job_ctx = job_ctx
 
         self.ending_call = False
+        self.scenario_started = False
         self.hangup_task = None
 
         self.proposed_appointment = None
@@ -403,7 +462,7 @@ class PatientAgent(Agent):
             BOOKING_CONFIRMATION.search(text)
         )
 
-        if booking_confirmed and appointment:
+        if SCENARIO == "schedule" and booking_confirmed and appointment:
             self.confirmed_appointment = appointment
 
             logger.info(
@@ -419,7 +478,7 @@ class PatientAgent(Agent):
             )
 
         # Accept appointment details by SMS.
-        if SMS_REQUEST.search(text):
+        if SCENARIO == "schedule" and SMS_REQUEST.search(text):
             self.sms_requested = True
 
             self.fixed_reply(
@@ -476,6 +535,23 @@ class PatientAgent(Agent):
                 "Okay, thank you.",
                 "Hold acknowledgment",
             )
+
+
+        # Other scenarios retain shared identity and call handling,
+        # but use the LLM instead of scheduling-specific rules.
+        if SCENARIO != "schedule":
+            if GREETING.search(text) and not self.scenario_started:
+                self.scenario_started = True
+                self.fixed_reply(
+                    SCENARIOS[SCENARIO][0],
+                    f"Initial {SCENARIO} request",
+                )
+
+            logger.info(
+                "Using LLM for %s scenario",
+                SCENARIO,
+            )
+            return
 
         # Answer visit-type questions.
         if VISIT_TYPE.search(text) and is_question:
@@ -617,6 +693,7 @@ class PatientAgent(Agent):
 
 @server.rtc_session()
 async def patient_session(ctx: JobContext):
+    logger.info("Patient scenario: %s", SCENARIO)
 
     session = AgentSession(
         preemptive_generation=False,
@@ -663,6 +740,25 @@ async def patient_session(ctx: JobContext):
                 "Use brief, complete, natural sentences. "
                 "Do not repeat information unnecessarily. "
                 "Do not respond to recording announcements. "
+                "Wait for the receptionist to invite you to speak. "
+                "Leave explicit farewells to the call handler."
+            ) if SCENARIO == "schedule" else (
+                "You are John Smith, a simulated patient calling "
+                "a test medical practice. "
+                "Your demo date of birth is July 4, 2000. "
+                f"Your goal: {SCENARIOS[SCENARIO][1]} "
+                "Stay in the patient role. "
+                "Use brief, complete, natural sentences. "
+                "Ask one question at a time. "
+                "Listen carefully to each answer. "
+                "Do not invent personal, medical, insurance "
+                "or appointment information. "
+                "Do not claim that an action succeeded unless "
+                "the receptionist explicitly confirms it. "
+                "If the receptionist cannot help, ask what "
+                "the next step is. "
+                "Once your goal is resolved, thank the receptionist "
+                "and say you have no further questions. "
                 "Wait for the receptionist to invite you to speak. "
                 "Leave explicit farewells to the call handler."
             ),
