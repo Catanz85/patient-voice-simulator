@@ -34,7 +34,10 @@ class PatientAgent(Agent):
 async def patient_session(ctx: JobContext):
     session = AgentSession(
         stt=deepgram.STT(model="nova-3"),
-        llm=groq.LLM(model="qwen/qwen3.8-27b"),
+        llm=groq.LLM(
+            model="qwen/qwen3.8-27b",
+            max_completion_tokens=128,
+        ),
         tts=deepgram.TTS(model="aura-2-andromeda-en"),
         vad=silero.VAD.load(),
     )
@@ -52,17 +55,18 @@ async def patient_session(ctx: JobContext):
                 "Let the receptionist handle the booking. "
                 "Treat the appointment as booked only after the receptionist "
                 "explicitly confirms it. Remember the confirmed day and time. "
-                "When the receptionist confirms the booking without asking a question "
-                "or saying goodbye, reply exactly: 'Thank you.' End your reply there. "
+                "If the receptionist says 'Have a great day' without saying goodbye, "
+                "reply exactly: 'Thank you, you too.' Use this reply even if they "
+                "also confirm the booking in that turn. "
+                "For a booking confirmation without a question or closing pleasantry, "
+                "reply exactly: 'Thank you.' End your reply there. "
                 "After booking, repeat the confirmed day and time only if the "
                 "receptionist asks for them or greets you again. "
                 "If asked to repeat the appointment details, state only the confirmed "
                 "day and time. If greeted again, briefly say you are already booked "
                 "and give the confirmed day and time. "
-                "Say goodbye only when the receptionist explicitly says goodbye. "
-                "When they do, reply with one brief farewell, such as 'Thanks, goodbye.' "
-                "This also applies if they confirm the booking and say goodbye "
-                "in the same turn."
+                "Leave the farewell to the call handler. Do not say 'bye' or "
+                "'goodbye' in your own replies."
             )
         ),
     )
