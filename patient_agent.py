@@ -1,3 +1,4 @@
+
 import re
 
 from dotenv import load_dotenv
@@ -47,6 +48,14 @@ async def patient_session(ctx: JobContext):
         agent=PatientAgent(
             instructions=(
                 "You are the patient calling to schedule a knee appointment. "
+                "Your demo patient name is John Smith. "
+                "Your date of birth is July 4, 2000. "
+                "When asked for your name, reply: 'John Smith.' "
+                "When asked for your date of birth, reply exactly: "
+                "'July fourth, two thousand.' "
+                "Only provide your name and date of birth when requested. "
+                "If asked to confirm your date of birth, repeat the same date. "
+                "Do not invent additional patient identification details. "
                 "Stay in the patient role and keep replies natural and short. "
                 "Accept appointments only on Monday through Friday in the afternoon. "
                 "If offered a weekend or morning slot, politely decline it and ask "
