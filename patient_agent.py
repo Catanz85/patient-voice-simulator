@@ -17,9 +17,9 @@ logger = logging.getLogger(__name__)
 
 LOCAL_CONSOLE = "console" in sys.argv
 
-PATIENT_FULL_NAME = "Hermine Leviosa"
-PATIENT_FIRST_NAME = "Hermine"
-PATIENT_LAST_NAME = "Leviosa"
+PATIENT_FULL_NAME = "John Smith"
+PATIENT_FIRST_NAME = "John"
+PATIENT_LAST_NAME = "Smith"
 PATIENT_DOB = "July fourth, two thousand."
 
 WEEKDAYS = {
@@ -101,16 +101,14 @@ DATE_OF_BIRTH = re.compile(
     re.IGNORECASE,
 )
 
-WRONG_PATIENT = re.compile(
+IDENTITY_CONFIRMATION = re.compile(
     r"\b(?:speaking with john|speaking to john|"
     r"is this john|are you john)\b",
     re.IGNORECASE,
 )
 
 PATIENT_NAME = re.compile(
-    r"\b(?:your (?:full |first |last )?name|"
-    r"speaking with hermine|speaking to hermine|"
-    r"is this hermine|are you hermine)\b",
+    r"\b(?:your (?:full |first |last )?name)\b",
     re.IGNORECASE,
 )
 
@@ -243,8 +241,7 @@ def parse_appointment(text: str) -> Appointment | None:
     Extract one unambiguous weekday and appointment time.
 
     Multiple distinct days or times are treated as ambiguous.
-    Unsupported formats are left to the normal conversation
-    handler rather than guessed.
+    Unsupported formats are not guessed.
     """
 
     normalized = text.lower().replace("-", " ")
@@ -386,7 +383,7 @@ class PatientAgent(Agent):
             or bool(QUESTION_START.search(text))
         )
 
-        # Ignore the automated recording announcement.
+        # Ignore automated recording announcements.
         if (
             RECORDING_NOTICE.search(text)
             and not GREETING.search(text)
@@ -397,11 +394,11 @@ class PatientAgent(Agent):
 
             raise StopResponse()
 
-        # Extract any appointment details from this turn.
+        # Extract appointment details.
         appointment = parse_appointment(text)
 
-        # Store explicitly confirmed appointments BEFORE
-        # responding to SMS offers or closing statements.
+        # Store explicitly confirmed appointments before
+        # handling SMS offers or closing statements.
         booking_confirmed = bool(
             BOOKING_CONFIRMATION.search(text)
         )
@@ -414,15 +411,14 @@ class PatientAgent(Agent):
                 appointment.description,
             )
 
-        # Correct an incorrect patient identity.
-        if WRONG_PATIENT.search(text):
+        # Confirm the known demo patient identity.
+        if IDENTITY_CONFIRMATION.search(text):
             self.fixed_reply(
-                f"No, this is {PATIENT_FULL_NAME}.",
-                "Patient identity correction",
+                f"Yes, this is {PATIENT_FULL_NAME}.",
+                "Patient identity confirmation",
             )
 
-        # Answer SMS offers.
-        # Do not supply a different telephone number.
+        # Accept appointment details by SMS.
         if SMS_REQUEST.search(text):
             self.sms_requested = True
 
@@ -531,7 +527,7 @@ class PatientAgent(Agent):
                     "Ambiguous appointment offer",
                 )
 
-        # Respond reliably to general scheduling preferences.
+        # Answer general scheduling preferences.
         if (
             TIME_PREFERENCE.search(text)
             and is_question
@@ -590,14 +586,14 @@ class PatientAgent(Agent):
                 "Closing pleasantry",
             )
 
-        # Acknowledge a booking confirmation.
+        # Acknowledge booking confirmation.
         if booking_confirmed and not is_question:
             self.fixed_reply(
                 "Thank you.",
                 "Booking confirmation acknowledgment",
             )
 
-        # Initial greeting or repeated greeting after booking.
+        # Handle initial or repeated greetings.
         if GREETING.search(text):
 
             if self.confirmed_appointment:
@@ -613,8 +609,7 @@ class PatientAgent(Agent):
                     "Initial appointment request",
                 )
 
-        # Unrecognized conversational turns fall through
-        # to the LLM for natural responses.
+        # Use the LLM for unmatched conversational turns.
         logger.info(
             "Using LLM for unmatched conversational turn"
         )
@@ -650,10 +645,9 @@ async def patient_session(ctx: JobContext):
             job_ctx=ctx,
 
             instructions=(
-                "You are Hermine Leviosa, a simulated patient "
+                "You are John Smith, a simulated patient "
                 "calling to schedule a first visit for a knee issue. "
                 "Your date of birth is July 4, 2000. "
-                "You are not John Smith. "
                 "Do not claim an unverified patient record "
                 "or invent identification details. "
                 "Any provider is fine. "
