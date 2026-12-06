@@ -3,13 +3,13 @@
 
 An AI-powered telephone patient simulator developed for the Pretty Good AI engineering challenge.
 
-The simulator places an outbound telephone call to the authorized challenge line, acts as a demo patient, conducts an appointment scheduling conversation, and captures audio recordings, transcripts, and diagnostic evidence for evaluation.
+The simulator places an outbound telephone call to the authorized challenge line, acts as a demo patient, conducts configurable patient conversations, and captures audio recordings, transcripts, and diagnostic evidence for evaluation.
 
 ## Project Status
 
 The simulator has successfully completed a live appointment scheduling conversation, including patient identification, date-of-birth verification, appointment negotiation, booking confirmation, and SMS acceptance.
 
-The final validated application build is commit `c7d8524`.
+The final application build is commit `ec946e6`.
 
 ## Technology Stack
 
@@ -93,7 +93,7 @@ patient-voice-simulator/
 ```
 
 - `patient_agent.py`: Main patient simulator and conversation logic.
-- `export_transcript.py`: Exports local session transcripts.
+- `export_transcript.py`: Exports local and cloud session transcripts.
 - `llm_smoke.py`: Language model integration test.
 - `stt_smoke.py`: Speech recognition integration test.
 - `tts_smoke.py`: Speech synthesis integration test.
@@ -114,7 +114,7 @@ source .venv/bin/activate
 python -m pip install -r requirements.txt
 ```
 
-Create a local `.env` file containing the required service credentials:
+Copy `.env.example` to `.env` and supply your own credentials:
 
 ```dotenv
 LIVEKIT_URL=
@@ -122,6 +122,7 @@ LIVEKIT_API_KEY=
 LIVEKIT_API_SECRET=
 DEEPGRAM_API_KEY=
 GROQ_API_KEY=
+SIP_OUTBOUND_TRUNK_ID=
 ```
 
 Valid service credentials and an appropriately configured LiveKit outbound SIP trunk are required for telephone testing.
@@ -233,7 +234,7 @@ Testing included individual service smoke tests, appointment parser tests, local
 
 The final local regression exposed a split-transcription issue affecting appointment recall. The limitation is documented in the engineering findings.
 
-## Final Live Validation
+## Baseline Scheduling Validation
 
 Date: December 5, 2026
 
@@ -284,3 +285,123 @@ Additional details are available in `ENGINEERING_FINDINGS.md`.
 This repository is an engineering challenge prototype, not a production healthcare application.
 
 Its purpose is to demonstrate voice integration, automated conversational testing, debugging, evidence collection, and evaluation of a telephone-based AI receptionist.
+
+## Configurable Patient Scenarios
+
+Select a scenario using the PATIENT_SCENARIO environment variable.
+
+| Scenario | Purpose |
+|---|---|
+| schedule | Schedule a new appointment |
+| reschedule | Move an existing appointment |
+| refill | Investigate prescription refill requirements |
+| office | Obtain hours, location, and weekend availability |
+| insurance | Investigate insurance and referral requirements |
+| cancel | Cancel an existing appointment |
+| weekend | Test weekend scheduling restrictions |
+| change_availability | Change availability during negotiation |
+
+The office scenario uses deterministic conversation handling.
+Other scenarios retain LLM generation for less predictable interactions.
+
+## Architecture Rationale and Trade-offs
+
+LiveKit Agents manages real-time audio, conversational timing,
+SIP connectivity, and observability. Deepgram Nova-3 and Aura-2
+provide separate streaming speech recognition and synthesis.
+Groq provides language model generation. This modular approach
+allows individual processing stages to be diagnosed independently,
+unlike a unified realtime speech model.
+
+Deterministic responses improve consistency and reduce unnecessary
+LLM requests and associated latency. The trade-off is reduced
+flexibility with unexpected wording. Silero VAD and LiveKit turn
+detection manage conversational timing. Deterministic responses
+disable interruptions to reduce truncated patient statements,
+at the expense of natural barge-in behavior. Telnyx SIP provides
+telephone connectivity without custom media transport code.
+
+## Recorded Evaluation Evidence
+
+Eighteen telephone sessions were collected during development.
+Ten selected audio recordings and matching transcripts are included.
+
+See [Recorded Conversations](evidence/calls/README.md).
+
+Recordings span multiple development revisions. Transcripts
+preserve observed recognition errors and incomplete responses.
+
+The final application build is ec946e6.
+The evidence package commit is 9957527.
+
+Two consecutive office-information calls successfully completed
+after the final reliability patch.
+
+See [Engineering Findings](ENGINEERING_FINDINGS.md) for observed
+receptionist behavior, potential defects, and simulator limitations.
+
+## Reproduce a Telephone Test
+
+After installing dependencies, configuring .env, and provisioning
+a LiveKit outbound SIP trunk through Telnyx, start the worker:
+
+```bash
+PATIENT_SCENARIO=office python patient_agent.py dev
+```
+
+In a second activated terminal, run:
+
+```python
+import asyncio
+import os
+import uuid
+from dotenv import load_dotenv
+from livekit import api
+
+load_dotenv()
+
+async def main():
+    room = f"patient-test-{uuid.uuid4().hex[:8]}"
+    caller = input("Authorized caller ID: ").strip()
+
+    async with api.LiveKitAPI() as lk:
+        await lk.room.create_room(
+            api.CreateRoomRequest(name=room, empty_timeout=60)
+        )
+
+        request = api.CreateSIPParticipantRequest(
+            sip_trunk_id=os.environ["SIP_OUTBOUND_TRUNK_ID"],
+            sip_number=caller,
+            sip_call_to="+18054398008",
+            room_name=room,
+            participant_identity="test-receptionist",
+            wait_until_answered=True,
+        )
+
+        request.ringing_timeout.FromSeconds(25)
+        request.max_call_duration.FromSeconds(180)
+
+        try:
+            await lk.sip.create_sip_participant(request)
+        except Exception:
+            await lk.room.delete_room(
+                api.DeleteRoomRequest(room=room)
+            )
+            raise
+
+asyncio.run(main())
+```
+
+Save the Python example locally and execute it using Python.
+The destination is restricted to the authorized test line.
+
+## Export Cloud Transcripts
+
+Download the session observability ZIP from LiveKit Cloud:
+
+```bash
+python export_transcript.py observability-ROOM_ID.zip
+```
+
+The exporter preserves incoming receptionist transcription
+events and outgoing patient messages in chronological order.

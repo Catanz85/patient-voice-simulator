@@ -5,7 +5,7 @@
 
 **Author:** Matthew Catania  
 **Date:** December 5, 2026  
-**Final application build:** c7d8524
+**Final application build:** ec946e6
 
 ## 1. Executive Summary
 
@@ -49,7 +49,7 @@ All outbound telephone tests targeted the authorized challenge line.
 
 ### Finding P-01: Inactivity Recovery
 
-During live telephone test #3, the receptionist detected an apparent lack of response and asked whether the patient was still on the line.
+During session RM_siiufoq8Ai7g, the receptionist detected an apparent lack of response and asked whether the patient was still on the line.
 
 This demonstrated conversational resilience and an attempt to recover the interaction rather than immediately terminate the call.
 
@@ -57,7 +57,7 @@ This demonstrated conversational resilience and an attempt to recover the intera
 
 ### Finding P-02: Patient Identity Mismatch Handling
 
-During live telephone test #4, an alternate simulated patient identity was used to evaluate how the receptionist handled an unrecognized caller.
+During session RM_5BLKC4ZchcLb, an alternate simulated patient identity was used to evaluate how the receptionist handled an unrecognized caller.
 
 The receptionist initially associated the incoming telephone number with John Smith. When the simulator corrected the identity, the receptionist requested a date of birth and subsequently reported that it could not locate the patient's record.
 
@@ -231,7 +231,7 @@ Implemented farewell detection and a completion callback that initiates room del
 
 **Validation:**
 
-During live test #4:
+During session RM_5BLKC4ZchcLb:
 
 - Farewell detected.
 - Patient farewell completed.
@@ -296,14 +296,14 @@ The simulator remains an engineering challenge prototype and has not undergone p
 | Live appointment confirmation | Passed |
 | Live structured appointment storage | Passed |
 | Live SMS acceptance | Passed |
-| Agent-initiated telephone hangup | Demonstrated in live test #4 |
+| Agent-initiated telephone hangup | Demonstrated in session RM_5BLKC4ZchcLb |
 | Recording collection | Passed |
 
 The final local regression failure involved fragmented booking confirmation and appointment recall.
 
 The final live call subsequently demonstrated successful structured appointment storage.
 
-## 7. Final Live Test Evidence
+## 7. Baseline Scheduling Test Evidence
 
 **Date:** December 5, 2026
 
@@ -371,3 +371,113 @@ Testing identified practical limitations involving speech recognition, conversat
 The final implementation successfully completed a live appointment scheduling conversation and generated the supporting evidence required for review.
 
 Further improvements could be considered for production deployment, but are outside the scope of this challenge prototype.
+
+## 9. Receptionist Bug Report
+
+### R-01: Potential Appointment Outside Reported Office Hours
+
+**Severity:** Medium (provisional)
+**Status:** Repeated inconsistency; root cause unverified.
+
+**Expected behavior:** Appointments should fall within applicable
+clinic or provider scheduling hours unless an exception exists.
+
+**Observed behavior:** The receptionist confirmed a Tuesday,
+December 8, 2026 appointment at 4:30 PM. Separate office inquiries
+reported Tuesday operating hours of 9 AM to 4 PM.
+
+**Supporting evidence:**
+
+- RM_siiufoq8Ai7g: Initial Tuesday 4:30 PM booking.
+- RM_wVQbLiGzVcuk: Existing 4:30 PM appointment reconfirmed.
+- RM_MaEyqe7LyDWH: Tuesday closing time reported as 4 PM.
+- RM_NRYkVcHihYLV: Tuesday closing time again reported as 4 PM.
+
+Recordings 01, 06, and 10 in evidence/calls support this finding.
+
+**Reproduction steps:**
+
+1. Ask the receptionist for Tuesday operating hours.
+2. Request or inspect a Tuesday afternoon appointment.
+3. Compare the appointment time against reported operating hours.
+4. Verify applicable provider-specific scheduling rules.
+
+**Potential impact:** Patients may receive appointment information
+that conflicts with the clinic's stated operating hours.
+
+**Qualification:** Provider-specific hours or scheduling exceptions
+could explain the discrepancy. Backend scheduling rules were not
+accessible. This finding does not establish the root cause or
+whether the defect was intentionally planted.
+
+## 10. Expanded Live Evaluation
+
+Eighteen live sessions were collected during development.
+Ten recordings and matching transcripts were selected for submission.
+
+| Evidence | Scenario | Observed outcome |
+|---|---|---|
+| 01 | Scheduling | Appointment confirmed; imperfect closing |
+| 02 | Identity mismatch | Escalated to clinic support |
+| 03 | Scheduling and SMS | Appointment confirmed; SMS sending reported |
+| 04 | Rescheduling | Appointment moved to Monday afternoon |
+| 05 | Prescription refill | No refillable medication reported |
+| 06 | Office information | Hours, location, and weekend policy provided |
+| 07 | Insurance | Verification and referral process explained |
+| 08 | Cancellation | Selected appointment reported canceled |
+| 09 | Weekend scheduling | Sunday rejected; weekday appointment confirmed |
+| 10 | Office regression | Inquiry completed with automatic disconnection |
+
+Recording durations and original room identifiers are documented
+in evidence/calls/README.md.
+
+Backend appointment changes and SMS delivery were not independently
+verified.
+
+## 11. Additional Simulator Findings
+
+### S-08: Persistent Patient State
+
+Later sessions encountered appointments created during earlier tests.
+The receptionist enforced duplicate-booking restrictions, while the
+simulator initially continued requesting a new appointment.
+
+Future automated testing would benefit from isolated patient state
+or explicit handling of existing appointments.
+
+### S-09: Office Scenario Reliability
+
+Incomplete LLM responses caused an office-information conversation
+to stall. A narrowly scoped deterministic handler was introduced.
+
+Regression sessions RM_TL8b3VnQmJVj and RM_NRYkVcHihYLV both
+completed the office inquiry and automatic telephone disconnection.
+
+The correction improves this specific scenario without resolving
+all possible LLM response failures.
+
+### S-10: Unintended Tool-Call Text
+
+Session RM_KEYB6wKRXyfT contained model-generated tool-call markup.
+No actual tool execution was established. This was a simulator
+defect, not a receptionist defect.
+
+The session was excluded from the submitted recordings.
+
+## 12. Final Submission Evidence
+
+- Final application commit: ec946e6
+- Evidence package commit: 9957527
+- Recorded development sessions: 18
+- Submitted recordings: 10
+- Submitted transcripts: 10
+- Configurable patient scenarios: 8
+
+File presence, Ogg headers, and preliminary credential-pattern
+checks passed for the selected evidence.
+
+The recordings span multiple development revisions.
+Remaining limitations are documented rather than concealed.
+
+The evaluation did not independently establish which receptionist
+defects were intentionally planted.
