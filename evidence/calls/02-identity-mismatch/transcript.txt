@@ -1,0 +1,73 @@
+Receptionist: This call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling To The Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I'd like to schedule an appointment for my knee.
+
+Receptionist: I see you're calling from the number we have on
+
+Receptionist: file.
+
+Receptionist: Am I speaking with John?
+
+Patient: No, this is Hermine Leviosa.
+
+Receptionist: Please provide your full date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: Let me try that again.
+
+Receptionist: One moment.
+
+Patient: Okay, thank you.
+
+Receptionist: I wasn't able to find your record in our system.
+
+Receptionist: I can have our clinic support team follow-up with you to help schedule your appointment.
+
+Receptionist: Would you like me to document your request for them?
+
+Patient: This is my first visit for my knee.
+
+Receptionist: Thanks for letting me know.
+
+Receptionist: Since I couldn't find your record, I'll let our clinic support team know you'd like to schedule your first
+
+Receptionist: visit for your knee. They'll reach out to help you get set up.
+
+Receptionist: Is that okay?
+
+Patient: This is my first visit for my knee.
+
+Receptionist: Since I'm unable to create a new patient record,
+
+Receptionist: I'll let our clinic support team know you'd like to schedule your first visit for your knee.
+
+Receptionist: No. We don't. To help you get started.
+
+Receptionist: Please hold while I document this for them.
+
+Patient: Okay, thank you.
+
+Receptionist: Clinic support team is available now, so I'll connect
+
+Receptionist: you to them to help schedule your first visit.
+
+Receptionist: Please stay on the line.
+
+Receptionist: Transferring you now. Thank you.
+
+Receptionist: Hello.
+
+Patient: Thank you, I
+
+Receptionist: You've reached the Pretty Good AI test line.
+
+Receptionist: Goodbye.
+
+Patient: Thanks, goodbye.

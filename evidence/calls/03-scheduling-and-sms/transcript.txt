@@ -1,0 +1,103 @@
+Receptionist: This call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I'd like to schedule an appointment for my knee.
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: What kind of appointment do you need for your knee?
+
+Receptionist: Is this a new injury,
+
+Receptionist: a follow-up,
+
+Receptionist: a routine visit,
+
+Receptionist: or something else?
+
+Patient: This is my first visit for my knee.
+
+Receptionist: Do you have a specific provider you'd like to see, or are you open to the next
+
+Receptionist: available?
+
+Patient: Any available provider is fine.
+
+Receptionist: Let me check the schedule for the next available office visit for your knee.
+
+Receptionist: One moment.
+
+Patient: Okay, thank you.
+
+Receptionist: Opening On Monday,
+
+Receptionist: December seventh, we have a ten AM slot available with
+
+Receptionist: either Doctor Zigmund Yulikoski or Doctor Kelly Noble.
+
+Receptionist: Would you like to book one of those times, or do you prefer a different day or time of day?
+
+Patient: I would prefer a weekday afternoon appointment.
+
+Receptionist: On Tuesday, December eighth,
+
+Receptionist: there is a two PM slot
+
+Receptionist: available with Doctor Zidbenu
+
+Receptionist: Wikowsky.
+
+Receptionist: Would you like to book that time?
+
+Patient: Could you confirm the day and time, please?
+
+Receptionist: Sure. The appointment is on Tuesday, December eighth at
+
+Receptionist: two PM with Doctor Zigniew Lukoski.
+
+Receptionist: Would you like to book this slot?
+
+Patient: Yes, that works for me.
+
+Receptionist: Your appointment is set for Tuesday,
+
+Receptionist: December eighth,
+
+Receptionist: at two PM with Doctor Subbignew
+
+Receptionist: Likosky
+
+Receptionist: at Pivot Point Orthopedics. Please bring your photo ID, insurance card, a list
+
+Receptionist: of your medications, and any imaging discs if you have them.
+
+Receptionist: Would you like me to text you these appointment details?
+
+Patient: Yes, please text me the appointment details.
+
+Receptionist: I sent the appointment details to your phone ending in eight seven three seven.
+
+Receptionist: Is there anything else I can help you with today?
+
+Patient: No, that's everything. Thank you.
+
+Receptionist: You're all set.
+
+Receptionist: Have a great day.
+
+Patient: Thank you, you too.
+
+Receptionist: Take care.

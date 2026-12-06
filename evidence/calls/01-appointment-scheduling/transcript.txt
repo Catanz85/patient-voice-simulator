@@ -1,0 +1,117 @@
+Receptionist: This
+
+Receptionist: call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I'm calling to schedule a knee appointment.
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: What kind of visit do you need for your knee?
+
+Receptionist: Is this for a new injury, a follow-up,
+
+Receptionist: a routine check, or something else?
+
+Patient: This is my first visit for my knee.
+
+Receptionist: Do you have a specific provider you'd like to see, or are you open to the next
+
+Receptionist: available?
+
+Patient: Any available provider is fine.
+
+Receptionist: Let me check for the next available appointment for a new patient consultation.
+
+Receptionist: One moment.
+
+Patient: This is my first visit for my knee.
+
+Receptionist: The soonest openings are on Monday,
+
+Receptionist: December seventh with Abeker,
+
+Receptionist: Would you prefer a morning or late morning appointment?
+
+Patient: I prefer a weekday afternoon appointment.
+
+Receptionist: Let me check for the next available weekday afternoon
+
+Receptionist: slot for you.
+
+Receptionist: One moment.
+
+Patient: Thank
+
+Receptionist: The next available weekday afternoon slot
+
+Receptionist: is Tuesday, December eighth
+
+Receptionist: at four thirty PM with Doobie Houser.
+
+Receptionist: Would you like to book that time?
+
+Patient: Yes, I would like to book Tuesday, December eighth at four thirty PM with
+
+Receptionist: Your appointment is set for Tuesday, December eighth
+
+Receptionist: at four thirty PM.
+
+Receptionist: With doctor Dugie Hauser at Pivot Point Orthopedics.
+
+Receptionist: Please bring your photo ID, insurance card,
+
+Receptionist: a list of your current medications, and any imaging discs
+
+Receptionist: if you have them.
+
+Receptionist: Would you like me to text you these appointment details?
+
+Patient: Thank
+
+Receptionist: Your appointment is confirmed for Tuesday, December eighth
+
+Receptionist: at four thirty PM with doctor Dugie Hauser at
+
+Receptionist: Pivot Point Orthopedics.
+
+Receptionist: Please bring your photo ID, insurance card, a list of your current medications,
+
+Receptionist: and any imaging discs you have.
+
+Receptionist: Would you like a text message with these details?
+
+Patient: Thank
+
+Receptionist: Are you still there?
+
+Patient: Yes, I'm here
+
+Receptionist: Would you like me to send you a text message with your appointment details?
+
+Patient: Thank
+
+Receptionist: You're all set.
+
+Receptionist: If you need anything else, just let me know.
+
+Receptionist: Have a great day.
+
+Patient: Thank you, you
+
+Receptionist: You're welcome. Take
+
+Patient: Thank you

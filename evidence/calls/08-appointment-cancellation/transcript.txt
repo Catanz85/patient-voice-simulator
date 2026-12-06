@@ -1,0 +1,61 @@
+Receptionist: This call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I'd like to cancel my knee appointment.
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: You have two upcoming appointments. One is on Monday, December
+
+Receptionist: seventh with
+
+Receptionist: Doctor Zegbingyu Vekovsky,
+
+Receptionist: and the other is on Tuesday, December eighth
+
+Receptionist: with Dugie Hauser.
+
+Receptionist: Which one would you like to cancel?
+
+Patient: I would like to cancel the appointment on Monday, December seventh with Doctor Zegbingyu Vekovsky.
+
+Receptionist: Can you tell me the reason you want to cancel this appointment?
+
+Patient: I need to reschedule it for a later date.
+
+Receptionist: Just to confirm, you wanna cancel your appointment
+
+Receptionist: on Monday, December seventh with doctor Zegnu Likoski
+
+Receptionist: because you need to reschedule it for a later date.
+
+Receptionist: Is that correct?
+
+Patient: Yes, that is correct.
+
+Receptionist: Your appointment on Monday, December seventh,
+
+Receptionist: with Doctor Zigniew Likoski has been canceled.
+
+Receptionist: Would you like to go ahead and reschedule now, or is there anything else I can help you with?
+
+Patient: No, I am fine for now. Thank you for your help, I have no further questions.
+
+Receptionist: You're all set.
+
+Receptionist: Have a great day.
+
+Patient: Thank you, good

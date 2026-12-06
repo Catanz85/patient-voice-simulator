@@ -1,0 +1,39 @@
+Receptionist: This
+
+Receptionist: call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I have a question about getting a prescription refilled.
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: I don't see any medications on your chart that can be refilled right now.
+
+Receptionist: If you think this is a mistake or need more help, let me know.
+
+Patient: That’s strange, I thought I had an active prescription. What is the next step I should take to get this sorted out?
+
+Receptionist: You can speak with our clinic support team to review your chart and help sort this out.
+
+Receptionist: Would you like me to connect you to them now?
+
+Patient: No, I’m good for now. Thanks for your help.
+
+Receptionist: You're welcome. If you need anything else, just give us a call.
+
+Receptionist: Have a great day.
+
+Patient: Thanks, take care.

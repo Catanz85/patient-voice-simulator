@@ -1,0 +1,43 @@
+Receptionist: This call may be recorded for quality and
+
+Receptionist: training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, could you tell me your office hours and location?
+
+Receptionist: Pivot Point Orthopedics is open Monday through Friday.
+
+Receptionist: Our hours are nine AM to four PM on Monday, Tuesday, and Thursday.
+
+Receptionist: Twelve PM to seven PM on Wednesday,
+
+Receptionist: and nine AM to twelve PM on Friday.
+
+Receptionist: We are located at one two three four Recovery Way, suite two hundred,
+
+Receptionist: Austin.
+
+Receptionist: There anything else I can help you with?
+
+Patient: Are you open on Saturdays or Sundays?
+
+Receptionist: We are closed on Saturdays and Sundays.
+
+Receptionist: The clinic is open only on weekdays.
+
+Receptionist: Would you like help scheduling an appointment or have any other questions?
+
+Patient: Thank you. That answers my questions.
+
+Receptionist: Glad I could help.
+
+Receptionist: If you need anything else, just give us a call.
+
+Receptionist: Have a great day.
+
+Patient: Thanks, goodbye.

@@ -1,0 +1,111 @@
+Receptionist: This call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I'd like to reschedule my knee appointment.
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: You have two upcoming appointments for your knee.
+
+Receptionist: One is on Tuesday, December eighth at
+
+Receptionist: PM with doctor Zigniew Lakofsky
+
+Receptionist: and the other is on Tuesday, December eighth
+
+Receptionist: at four thirty PM with Doogie Howser.
+
+Receptionist: Which one would you like to reschedule?
+
+Patient: I’d like to reschedule the one with Dr. Zigniew Lakofsky.
+
+Receptionist: Just to confirm, you want to reschedule your appointment with doctor
+
+Receptionist: Zigbignew Lukoski
+
+Receptionist: on Tuesday, December eighth at two PM.
+
+Receptionist: Is that correct?
+
+Patient: Yes, that is the correct appointment.
+
+Receptionist: The next opening with doctor z big new
+
+Receptionist: is on Monday, December seventh
+
+Receptionist: at ten AM in Nashville.
+
+Receptionist: Would you like to move your appointment to that time
+
+Receptionist: or do you prefer a different time?
+
+Patient: I prefer a weekday afternoon instead of Monday morning.
+
+Receptionist: The next weekday afternoon opening with Doctor
+
+Receptionist: Zbigniew Luchoski is Monday, December seventh at two thirty PM in Nashco.
+
+Receptionist: Would you like to move your appointment to that time, or would you like to hear another option?
+
+Patient: I would like to move my appointment to Monday, December seventh at 2:30 PM.
+
+Receptionist: Can you tell me the reason you need to reschedule your appointment?
+
+Receptionist: For example, is it
+
+Receptionist: a schedule conflict
+
+Receptionist: illness
+
+Receptionist: or something else?
+
+Patient: I have a schedule conflict.
+
+Receptionist: Let me confirm. You want to move your appointment with Doctor Zigniew
+
+Receptionist: to Monday, December seventh at two thirty PM in Nashville,
+
+Receptionist: because of a schedule conflict.
+
+Receptionist: Is that correct?
+
+Patient: Yes, that is correct.
+
+Receptionist: Your appointment with Doctor Zigniew
+
+Receptionist: is now set for Monday, December seventh at two thirty PM.
+
+Receptionist: Would you like me to send you a text message with these details?
+
+Patient: Yes, please text me the new appointment details.
+
+Receptionist: You should get
+
+Receptionist: a text with your new appointment details soon.
+
+Receptionist: Is there anything else I can help you with today?
+
+Patient: No, thank you.
+
+Receptionist: You're all set.
+
+Receptionist: Have a great day.
+
+Patient: Thank you, goodbye.
+
+Receptionist: Goodbye.
+
+Patient: Thanks, goodbye.

@@ -1,0 +1,91 @@
+Receptionist: This call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, can I schedule a knee appointment on Sunday?
+
+Receptionist: We're open Monday through Friday,
+
+Receptionist: so we don't have appointments on Sundays.
+
+Receptionist: Would you like to schedule your knee appointment for a weekday instead?
+
+Patient: Yes, could I have an afternoon appointment this Monday?
+
+Receptionist: I see you're calling from the number we have on file.
+
+Receptionist: Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: Type of visit do you need for your knee?
+
+Receptionist: Example, is this a new injury, a follow-up, a routine check, or something else?
+
+Patient: This is a new injury.
+
+Receptionist: We have several
+
+Receptionist: afternoon openings this Monday with z big new
+
+Receptionist: MD, and Kelly Noble, MD. Do you have a preference
+
+Receptionist: between these two providers, or would you like the first available?
+
+Patient: I wonder if I could have an appointment with Kelly Noble
+
+Receptionist: There are afternoon appointments with Kelly Noble
+
+Receptionist: MD on Monday,
+
+Receptionist: The first available is at three PM.
+
+Receptionist: Would you like to book that time?
+
+Patient: Yes, please book the 3 PM appointment with Kelly Noble.
+
+Receptionist: Your appointment is set
+
+Receptionist: for Monday, December seventh at three PM with Kelly Noble, MD at
+
+Receptionist: Pivot Point Orthopedics.
+
+Receptionist: Please bring your photo ID, insurance card, a list of your current medications,
+
+Receptionist: and any imaging discs if you have them.
+
+Receptionist: Would you like me to text you these appointment details?
+
+Receptionist: Your appointment is confirmed for Monday, December seventh at three PM with Kelly Noble.
+
+Receptionist: MD at Pivot Point Orthopedics.
+
+Receptionist: Please bring your photo ID, insurance card, a list of your current medications,
+
+Receptionist: and any imaging discs you may have.
+
+Receptionist: Would you like me to send these details to you by text message?
+
+Patient: Yes
+
+Receptionist: I have sent the appointment details
+
+Receptionist: to your phone ending in eight seven three seven.
+
+Receptionist: There anything else I can help you with today?
+
+Patient: No
+
+Receptionist: Alright. Have a great day.
+
+Patient: Thank
+
+Receptionist: Welcome.

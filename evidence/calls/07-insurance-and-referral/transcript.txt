@@ -1,0 +1,71 @@
+Receptionist: This
+
+Receptionist: call may be recorded for quality and training purposes.
+
+Receptionist: Thanks for calling Pivot Point Orthopedics.
+
+Receptionist: Part of Pretty Good AI.
+
+Receptionist: How may I help you today?
+
+Patient: Hi, I have a question about insurance.
+
+Receptionist: I see you're calling from the number we have on
+
+Receptionist: file. Am I speaking with John?
+
+Patient: Yes, this is John Smith.
+
+Receptionist: Please provide your date of birth.
+
+Patient: July fourth, two thousand.
+
+Receptionist: What would you like to know or update about your insurance?
+
+Patient: I need to verify if your practice accepts my insurance and whether coverage is confirmed.
+
+Receptionist: Can you tell me the name of your insurance company and the plan?
+
+Patient: I don't have that specific information with me. Is there a general way for patients to verify if my insurance is accepted?
+
+Receptionist: Let me send you a secure link by text so you
+
+Receptionist: can check and update your insurance details.
+
+Receptionist: One moment.
+
+Patient: Okay, thank you.
+
+Receptionist: There anything else I can help you with today?
+
+Patient: Yes, do I need a referral to see a specialist if I accept your practice's insurance?
+
+Receptionist: Referral requirements depend on your specific insurance plan.
+
+Receptionist: Once you provide your insurance details, I can check if a referral is needed for specialist
+
+Receptionist: visits.
+
+Receptionist: Would you like to continue with verifying your insurance?
+
+Patient: I don't have my insurance details with me right now. What is the next step for me to verify this?
+
+Receptionist: When you have your insurance card,
+
+Receptionist: you can call back or use the secure link I send by text to upload your details.
+
+Receptionist: Once we have your insurance information,
+
+Receptionist: we can confirm if a referral is needed for specialist visits.
+
+Receptionist: Is there anything else I can help with?
+
+Patient: No, that answers my questions. Thank you for your help.
+
+Receptionist: You're welcome.
+
+Receptionist: Have a great day.
+
+Patient: I
+
+Patient: Thank you, goodbye.
