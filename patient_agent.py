@@ -356,6 +356,8 @@ class PatientAgent(Agent):
 
         self.ending_call = False
         self.scenario_started = False
+        self.office_weekend_asked = False
+        self.office_completed = False
         self.hangup_task = None
 
         self.proposed_appointment = None
@@ -536,6 +538,48 @@ class PatientAgent(Agent):
                 "Hold acknowledgment",
             )
 
+
+        # Reliable office-information conversation.
+        if SCENARIO == "office":
+            if not self.scenario_started:
+                if GREETING.search(text):
+                    self.scenario_started = True
+                    self.fixed_reply(
+                        SCENARIOS["office"][0],
+                        "Initial office request",
+                    )
+                raise StopResponse()
+
+            if self.office_completed:
+                self.end_call()
+
+            if self.office_weekend_asked:
+                if re.search(
+                    r"saturday|sunday|weekends?|monday through friday|"
+                    r"weekdays?|not open|closed",
+                    text,
+                    re.IGNORECASE,
+                ):
+                    self.office_completed = True
+                    self.fixed_reply(
+                        "Thank you. That answers my questions.",
+                        "Office inquiry completed",
+                    )
+                raise StopResponse()
+
+            if re.search(
+                r"monday|friday|office hours|recovery way|"
+                r"austin|our address|more details|anything else",
+                text,
+                re.IGNORECASE,
+            ):
+                self.office_weekend_asked = True
+                self.fixed_reply(
+                    "Are you open on Saturdays or Sundays?",
+                    "Weekend availability inquiry",
+                )
+
+            raise StopResponse()
 
         # Other scenarios retain shared identity and call handling,
         # but use the LLM instead of scheduling-specific rules.
